@@ -8,10 +8,10 @@ qt_standard_project_setup()
 qt_add_executable(TiendaElectronicos
     WIN32 MACOSX_BUNDLE
     main.cpp
-    mainwindow.cpp
-    mainwindow.h
-    mainwindow.ui
-    login.h login.cpp login.ui
+
+    login.h
+    login.cpp
+    login.ui
 )
 
 target_link_libraries(TiendaElectronicos
