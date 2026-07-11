@@ -1,32 +1,33 @@
 cmake_minimum_required(VERSION 3.19)
-project(TiendaElectronicosQt LANGUAGES CXX)
+project(TiendaElectronicos LANGUAGES CXX)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 
 qt_standard_project_setup()
 
-qt_add_executable(TiendaElectronicosQt
+qt_add_executable(TiendaElectronicos
     WIN32 MACOSX_BUNDLE
     main.cpp
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    login.h login.cpp login.ui
 )
 
-target_link_libraries(TiendaElectronicosQt
+target_link_libraries(TiendaElectronicos
     PRIVATE
         Qt::Core
         Qt::Widgets
 )
 
-install(TARGETS TiendaElectronicosQt
+install(TARGETS TiendaElectronicos
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
 
 qt_generate_deploy_app_script(
-    TARGET TiendaElectronicosQt
+    TARGET TiendaElectronicos
     OUTPUT_SCRIPT deploy_script
     NO_UNSUPPORTED_PLATFORM_ERROR
 )
