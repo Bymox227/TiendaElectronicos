@@ -12,9 +12,14 @@ qt_add_executable(TiendaElectronicos
     login.h
     login.cpp
     login.ui
+
     administrador.h
     administrador.cpp
     administrador.ui
+
+    productos.h
+    productos.cpp
+    productos.ui
 )
 
 target_link_libraries(TiendaElectronicos

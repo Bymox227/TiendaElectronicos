@@ -1,5 +1,6 @@
 #include "administrador.h"
 #include "ui_administrador.h"
+#include "productos.h"
 
 Administrador::Administrador(QWidget *parent)
     : QWidget(parent)
@@ -11,4 +12,13 @@ Administrador::Administrador(QWidget *parent)
 Administrador::~Administrador()
 {
     delete ui;
+}
+
+void Administrador::on_btnProductos_clicked()
+{
+    Productos *ventanaProductos = new Productos();
+
+    ventanaProductos->show();
+
+    this->close();
 }

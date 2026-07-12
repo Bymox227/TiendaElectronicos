@@ -15,6 +15,9 @@ public:
     explicit Administrador(QWidget *parent = nullptr);
     ~Administrador();
 
+private slots:
+    void on_btnProductos_clicked();
+
 private:
     Ui::Administrador *ui;
 };

@@ -79,7 +79,7 @@
     </rect>
    </property>
   </widget>
-  <widget class="QLineEdit" name="txtContrasena">
+  <widget class="QLineEdit" name="txtPassword">
    <property name="geometry">
     <rect>
      <x>60</x>
