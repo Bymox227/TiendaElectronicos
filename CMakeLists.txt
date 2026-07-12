@@ -20,6 +20,7 @@ qt_add_executable(TiendaElectronicos
     productos.h
     productos.cpp
     productos.ui
+    producto.h producto.cpp
 )
 
 target_link_libraries(TiendaElectronicos
