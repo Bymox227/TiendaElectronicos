@@ -18,8 +18,10 @@ public:
 
 private slots:
     void on_btnAgregar_clicked();
-
-
+    void on_tableWidget_cellClicked(int row, int column);
+    void on_btnEditar_clicked();
+    void on_btnEliminar_clicked();
+    void on_btnLimpiar_clicked();
 
 private:
     Ui::Productos *ui;
