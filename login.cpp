@@ -26,7 +26,7 @@ void login::on_btnIngresar_clicked()
 
         ventana->show();
 
-        this->close();
+        this->hide();
     }
     else
     {

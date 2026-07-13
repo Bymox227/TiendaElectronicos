@@ -1,8 +1,10 @@
 #ifndef PRODUCTOS_H
 #define PRODUCTOS_H
+
 #include "producto.h"
 #include <QVector>
 #include <QWidget>
+#include <QCloseEvent>
 
 namespace Ui {
 class Productos;
@@ -15,6 +17,12 @@ class Productos : public QWidget
 public:
     explicit Productos(QWidget *parent = nullptr);
     ~Productos();
+
+signals:
+    void ventanaCerrada();
+
+protected:
+    void closeEvent(QCloseEvent *event) override;
 
 private slots:
     void on_btnAgregar_clicked();

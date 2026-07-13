@@ -344,3 +344,10 @@ void Productos::on_btnLimpiar_clicked()
     ui->txtCodigo->setFocus();
 }
 
+void Productos::closeEvent(QCloseEvent *event)
+{
+    emit ventanaCerrada();
+
+    QWidget::closeEvent(event);
+}
+
