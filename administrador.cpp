@@ -1,7 +1,11 @@
 #include "administrador.h"
 #include "ui_administrador.h"
+#include "usuarios.h"
 #include "productos.h"
+#include "login.h"
+
 #include <QMessageBox>
+#include <QPushButton>
 
 Administrador::Administrador(QWidget *parent)
     : QWidget(parent)
@@ -13,6 +17,13 @@ Administrador::Administrador(QWidget *parent)
 
     connect(ventanaProductos,
             &Productos::ventanaCerrada,
+            this,
+            &Administrador::show);
+
+    ventanaUsuarios = new Usuarios();
+
+    connect(ventanaUsuarios,
+            &Usuarios::ventanaCerrada,
             this,
             &Administrador::show);
 }
@@ -28,20 +39,29 @@ void Administrador::on_btnProductos_clicked()
     ventanaProductos->show();
 }
 
-
+void Administrador::on_btnClientes_clicked()
+{
+    this->hide();
+    ventanaUsuarios->show();
+}
 
 void Administrador::on_btnCerrarSesion_clicked()
 {
-    QMessageBox::StandardButton respuesta;
+    QMessageBox mensaje(this);
 
-    respuesta = QMessageBox::question(
-        this,
-        "Cerrar sesión",
-        "¿Desea cerrar la sesión actual?",
-        QMessageBox::Yes | QMessageBox::No);
+    mensaje.setWindowTitle("Cerrar Sesión");
+    mensaje.setText("¿Desea cerrar la sesión actual?");
+    mensaje.setIcon(QMessageBox::Question);
 
-    if (respuesta == QMessageBox::Yes)
+    QPushButton *btnSi = mensaje.addButton("Sí", QMessageBox::YesRole);
+    mensaje.addButton("No", QMessageBox::NoRole);
+
+    mensaje.exec();
+
+    if (mensaje.clickedButton() == btnSi)
     {
+        login *Login = new login();
+        Login->show();
         this->close();
     }
 }

@@ -4,6 +4,7 @@
 #include <QWidget>
 #include "productos.h"
 #include "login.h"
+#include "usuarios.h"
 
 namespace Ui {
 class Administrador;
@@ -19,6 +20,7 @@ public:
 
 private slots:
     void on_btnProductos_clicked();
+    void on_btnClientes_clicked();
     void on_btnCerrarSesion_clicked();
 
 
@@ -26,6 +28,7 @@ private:
     Ui::Administrador *ui;
 
     Productos *ventanaProductos;
+    Usuarios *ventanaUsuarios;
 
     login *ventanaLogin;
 };
