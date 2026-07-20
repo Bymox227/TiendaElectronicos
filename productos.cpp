@@ -126,6 +126,7 @@ void Productos::on_btnAgregar_clicked()
     ui->tableWidget->setItem(fila,4,new QTableWidgetItem(QString::number(stock)));
 
     guardarProductos();
+    ui->tableWidget->sortItems(0, Qt::AscendingOrder);
 
     ui->txtCodigo->clear();
     ui->txtNombre->clear();
@@ -138,6 +139,9 @@ void Productos::on_btnAgregar_clicked()
 
 void Productos::cargarProductos()
 {
+    listaProductos.clear();
+    ui->tableWidget->setRowCount(0);
+
     QFile archivo("data/productos.txt");
 
     if(!archivo.open(QIODevice::ReadOnly | QIODevice::Text))
@@ -174,6 +178,7 @@ void Productos::cargarProductos()
         ui->tableWidget->setItem(fila,3,new QTableWidgetItem(datos[3]));
         ui->tableWidget->setItem(fila,4,new QTableWidgetItem(datos[4]));
     }
+    ui->tableWidget->sortItems(0, Qt::AscendingOrder);
     archivo.close();
 }
 
@@ -256,6 +261,7 @@ void Productos::on_btnEditar_clicked()
     ui->tableWidget->item(fila,4)->setText(ui->txtStock->text());
 
     guardarProductos();
+    ui->tableWidget->sortItems(0, Qt::AscendingOrder);
 
     QMessageBox::information(this,
                              "Éxito",

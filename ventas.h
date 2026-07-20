@@ -20,11 +20,17 @@ public:
 
 private slots:
     void on_btnAgregarProducto_clicked();
+    void on_txtCodigo_textChanged(const QString &codigo);
+    void on_btnQuitarProducto_clicked();
+    void on_btnRegistrarVenta_clicked();
+
+    void on_btnCancelar_clicked();
 
 private:
     Ui::Ventas *ui;
     QVector<Venta> listaVentas;
     QVector<Producto> listaProductos;
+    Producto* buscarProducto(const QString &codigo);
 
     void cargarProductos();
     void guardarProductos();

@@ -8,13 +8,19 @@ Venta::Venta(int id,
              QString fecha,
              QString empleado,
              QString cedulaCliente,
-             QString nombreCliente)
+             QString nombreCliente,
+             QString celularCliente,
+             QString direccionCliente,
+             QString correoCliente)
 {
     this->id = id;
     this->fecha = fecha;
     this->empleado = empleado;
     this->cedulaCliente = cedulaCliente;
     this->nombreCliente = nombreCliente;
+    this->celularCliente = celularCliente;
+    this->direccionCliente = direccionCliente;
+    this->correoCliente = correoCliente;
 }
 
 int Venta::getId() const
@@ -67,7 +73,41 @@ void Venta::setNombreCliente(QString nombreCliente)
     this->nombreCliente = nombreCliente;
 }
 
+QString Venta::getCelularCliente() const
+{
+    return celularCliente;
+}
+
+void Venta::setCelularCliente(QString celular)
+{
+    celularCliente = celular;
+}
+
+QString Venta::getDireccionCliente() const
+{
+    return direccionCliente;
+}
+
+void Venta::setDireccionCliente(QString direccion)
+{
+    direccionCliente = direccion;
+}
+
+QString Venta::getCorreoCliente() const
+{
+    return correoCliente;
+}
+
+void Venta::setCorreoCliente(QString correo)
+{
+    correoCliente = correo;
+}
+
 QVector<detalleventa> &Venta::getDetalles()
+{
+    return detalles;
+}
+const QVector<detalleventa> &Venta::getDetalles() const
 {
     return detalles;
 }

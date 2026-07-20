@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>420</width>
-    <height>300</height>
+    <height>313</height>
    </rect>
   </property>
   <property name="font">
@@ -18,6 +18,12 @@
   <property name="windowTitle">
    <string>Tienda Electronica</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#login {
+    background-color:#8AC4F2
+}
+</string>
+  </property>
   <widget class="QLabel" name="label">
    <property name="enabled">
     <bool>true</bool>
@@ -25,19 +31,25 @@
    <property name="geometry">
     <rect>
      <x>60</x>
-     <y>20</y>
+     <y>0</y>
      <width>301</width>
      <height>71</height>
     </rect>
    </property>
    <property name="font">
     <font>
-     <pointsize>18</pointsize>
+     <pointsize>-1</pointsize>
      <bold>true</bold>
     </font>
    </property>
+   <property name="styleSheet">
+    <string notr="true">font-size: 24px;
+font-weight: bold;
+color: #ffffff; /* Texto blanco puro */
+</string>
+   </property>
    <property name="text">
-    <string>TIENDA ELECTRONICA</string>
+    <string>POLY TECH STORE</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -52,6 +64,23 @@
      <height>17</height>
     </rect>
    </property>
+   <property name="font">
+    <font>
+     <family>Segoe UI</family>
+     <pointsize>-1</pointsize>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QLabel {
+    color: #17212e; /* Blanco hueso suave para que no canse la vista */
+    font-size: 13px;
+    font-weight: 500;
+	font-weight: bold;
+    font-family: 'Segoe UI', sans-serif;
+}
+</string>
+   </property>
    <property name="text">
     <string>Usuario</string>
    </property>
@@ -60,10 +89,20 @@
    <property name="geometry">
     <rect>
      <x>60</x>
-     <y>170</y>
+     <y>160</y>
      <width>91</width>
      <height>17</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QLabel {
+    color: #17212e; /* Blanco hueso suave para que no canse la vista */
+    font-size: 13px;
+    font-weight: 500;
+	font-weight: bold;
+    font-family: 'Segoe UI', sans-serif;
+}
+</string>
    </property>
    <property name="text">
     <string>Contraseña</string>
@@ -74,7 +113,7 @@
     <rect>
      <x>60</x>
      <y>110</y>
-     <width>113</width>
+     <width>151</width>
      <height>23</height>
     </rect>
    </property>
@@ -83,8 +122,8 @@
    <property name="geometry">
     <rect>
      <x>60</x>
-     <y>190</y>
-     <width>113</width>
+     <y>180</y>
+     <width>151</width>
      <height>23</height>
     </rect>
    </property>
@@ -92,19 +131,84 @@
     <enum>QLineEdit::EchoMode::Password</enum>
    </property>
   </widget>
-  <widget class="QPushButton" name="btnIngresar">
+  <widget class="QFrame" name="frame">
    <property name="geometry">
     <rect>
-     <x>180</x>
-     <y>230</y>
-     <width>82</width>
-     <height>25</height>
+     <x>30</x>
+     <y>70</y>
+     <width>361</width>
+     <height>221</height>
     </rect>
    </property>
-   <property name="text">
-    <string>Ingresar</string>
+   <property name="styleSheet">
+    <string notr="true">QFrame {
+    background-color: #d5def0;
+    border-radius: 12px;       /* Bordes redondeados elegantes */
+}
+
+QLineEdit {
+    background-color: #334155; /* Gris azulado moderno */
+    border: 2px solid #334155;
+    border-radius: 12px;
+    color: #ffffff;
+    padding: 6px;
+}
+QLineEdit:focus {
+    border: 2px solid #38bdf8; /* Borde azul brillante al hacer clic */
+    background-color: #1e293b; /* Fondo ligeramente más oscuro al escribir */
+}
+
+</string>
    </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <widget class="QPushButton" name="btnIngresar">
+    <property name="geometry">
+     <rect>
+      <x>130</x>
+      <y>160</y>
+      <width>101</width>
+      <height>39</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #6a8df7; 
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Efecto visual cuando el cursor pasa por encima del botón */
+QPushButton:hover {
+    background-color: #0369a1; /* Azul más oscuro */
+}
+
+/* Efecto visual cuando se hace clic */
+QPushButton:pressed {
+    background-color: #075985;
+}
+</string>
+    </property>
+    <property name="text">
+     <string>Ingresar</string>
+    </property>
+   </widget>
   </widget>
+  <zorder>frame</zorder>
+  <zorder>label</zorder>
+  <zorder>label_2</zorder>
+  <zorder>label_3</zorder>
+  <zorder>txtUsuario</zorder>
+  <zorder>txtPassword</zorder>
  </widget>
  <resources/>
  <connections/>

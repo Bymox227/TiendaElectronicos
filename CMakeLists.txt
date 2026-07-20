@@ -5,8 +5,14 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 
 qt_standard_project_setup()
 
+set(PLATFORM_SOURCES "")
+if(WIN32)
+    set(PLATFORM_SOURCES "windows_icon.rc")
+endif()
+
 qt_add_executable(TiendaElectronicos
     WIN32 MACOSX_BUNDLE
+    ${PLATFORM_SOURCES}
     main.cpp
 
     login.h
@@ -34,6 +40,7 @@ qt_add_executable(TiendaElectronicos
     detalleventa.h detalleventa.cpp
     venta.h venta.cpp
     ventas.h ventas.cpp ventas.ui
+    recursos.qrc
 )
 
 target_link_libraries(TiendaElectronicos

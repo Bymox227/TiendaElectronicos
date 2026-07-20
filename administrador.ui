@@ -6,37 +6,51 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
+    <width>401</width>
     <height>336</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Form</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#Administrador {
+    background-color:#8AC4F2
+}
+</string>
+  </property>
   <widget class="QLabel" name="lblTitulo">
    <property name="geometry">
     <rect>
-     <x>81</x>
-     <y>51</y>
-     <width>264</width>
-     <height>36</height>
+     <x>50</x>
+     <y>30</y>
+     <width>301</width>
+     <height>32</height>
     </rect>
    </property>
    <property name="font">
     <font>
-     <pointsize>18</pointsize>
+     <pointsize>-1</pointsize>
      <bold>true</bold>
     </font>
    </property>
+   <property name="styleSheet">
+    <string notr="true">font-size: 24px;
+font-weight: bold;
+color: #ffffff; /* Texto blanco puro */</string>
+   </property>
    <property name="text">
-    <string>Panel Administrador</string>
+    <string>PANEL ADMINISTRADOR</string>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignmentFlag::AlignCenter</set>
    </property>
   </widget>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
     <rect>
-     <x>140</x>
-     <y>110</y>
+     <x>100</x>
+     <y>90</y>
      <width>201</width>
      <height>191</height>
     </rect>
@@ -83,6 +97,12 @@
     </item>
     <item>
      <widget class="QPushButton" name="btnCerrarSesion">
+      <property name="font">
+       <font>
+        <pointsize>10</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
       <property name="text">
        <string>Cerrar Sesión</string>
       </property>
@@ -90,6 +110,56 @@
     </item>
    </layout>
   </widget>
+  <widget class="QFrame" name="frame">
+   <property name="geometry">
+    <rect>
+     <x>60</x>
+     <y>80</y>
+     <width>291</width>
+     <height>211</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QFrame {
+    background-color: #d5def0;
+    border-radius: 12px;       /* Bordes redondeados elegantes */
+}
+
+QPushButton {
+    background-color: transparent; /* Sin fondo por defecto */
+    color: #94a3b8;               /* Texto gris claro sutil */
+    border: none;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;             /* Texto alineado a la izquierda */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Efecto iluminado al pasar el mouse */
+QPushButton:hover {
+    background-color: #334155;
+    color: #ffffff;               /* Texto blanco brillante */
+}
+
+/* Botón seleccionado o activo */
+QPushButton:pressed {
+    background-color: #0284c7;    /* Azul electrónico */
+    color: #ffffff;
+}
+</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+  </widget>
+  <zorder>frame</zorder>
+  <zorder>lblTitulo</zorder>
+  <zorder>layoutWidget</zorder>
  </widget>
  <resources/>
  <connections/>
