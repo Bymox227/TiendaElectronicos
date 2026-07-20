@@ -22,7 +22,7 @@ private slots:
     void on_btnProductos_clicked();
     void on_btnClientes_clicked();
     void on_btnCerrarSesion_clicked();
-
+    void on_btnVentas_clicked();
 
 private:
     Ui::Administrador *ui;

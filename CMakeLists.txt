@@ -30,6 +30,10 @@ qt_add_executable(TiendaElectronicos
 
     usuario.h
     usuario.cpp
+    empleado.h empleado.cpp empleado.ui
+    detalleventa.h detalleventa.cpp
+    venta.h venta.cpp
+    ventas.h ventas.cpp ventas.ui
 )
 
 target_link_libraries(TiendaElectronicos

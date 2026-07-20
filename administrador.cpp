@@ -3,6 +3,7 @@
 #include "usuarios.h"
 #include "productos.h"
 #include "login.h"
+#include "ventas.h"
 
 #include <QMessageBox>
 #include <QPushButton>
@@ -64,4 +65,11 @@ void Administrador::on_btnCerrarSesion_clicked()
         Login->show();
         this->close();
     }
+}
+
+void Administrador::on_btnVentas_clicked()
+{
+    Ventas *ventana = new Ventas();
+
+    ventana->show();
 }

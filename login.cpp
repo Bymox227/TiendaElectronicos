@@ -1,6 +1,8 @@
 #include "login.h"
 #include "ui_login.h"
 #include "administrador.h"
+#include "empleado.h"
+
 #include <QMessageBox>
 #include <QFile>
 #include <QTextStream>
@@ -46,6 +48,7 @@ void login::on_btnIngresar_clicked()
     QTextStream entrada(&archivo);
 
     bool encontrado = false;
+    QString rol;
 
     while (!entrada.atEnd())
     {
@@ -60,6 +63,7 @@ void login::on_btnIngresar_clicked()
             datos[1] == password)
         {
             encontrado = true;
+            rol = datos[2];
             break;
         }
     }
@@ -68,10 +72,18 @@ void login::on_btnIngresar_clicked()
 
     if (encontrado)
     {
-        Administrador *ventana = new Administrador();
+        if (rol == "Administrador")
+        {
+            Administrador *ventana = new Administrador();
 
-        ventana->show();
+            ventana->show();
+        }
+        else if (rol == "Empleado")
+        {
+            empleado *ventana = new empleado();
 
+            ventana->show();
+        }
         this->hide();
     }
     else
