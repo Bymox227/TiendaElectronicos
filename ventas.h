@@ -23,7 +23,6 @@ private slots:
     void on_txtCodigo_textChanged(const QString &codigo);
     void on_btnQuitarProducto_clicked();
     void on_btnRegistrarVenta_clicked();
-
     void on_btnCancelar_clicked();
 
 private:

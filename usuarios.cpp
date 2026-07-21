@@ -329,3 +329,8 @@ void Usuarios::closeEvent(QCloseEvent *event)
     emit ventanaCerrada();
     QWidget::closeEvent(event);
 }
+void Usuarios::on_pushButton_clicked()
+{
+    this->close();
+}
+

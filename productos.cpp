@@ -357,3 +357,9 @@ void Productos::closeEvent(QCloseEvent *event)
     QWidget::closeEvent(event);
 }
 
+
+void Productos::on_pushButton_clicked()
+{
+    this->close();
+}
+

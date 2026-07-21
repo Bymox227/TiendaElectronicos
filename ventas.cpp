@@ -9,6 +9,7 @@
 #include <QDateTime>
 #include <QDir>
 #include <QHeaderView>
+#include <QRegularExpressionValidator>
 
 Ventas::Ventas(QWidget *parent)
     : QWidget(parent)
@@ -21,7 +22,16 @@ Ventas::Ventas(QWidget *parent)
 
     ui->spnCantidad->setMinimum(1);
     ui->spnCantidad->setValue(1);
+    QRegularExpression soloNumeros("[0-9]{0,10}");
 
+    ui->txtCedula->setValidator(
+        new QRegularExpressionValidator(soloNumeros, this));
+
+    ui->txtCelular->setValidator(
+        new QRegularExpressionValidator(soloNumeros, this));
+
+    ui->lblSubtotal->setText("$0.00");
+    ui->lblIVA->setText("$0.00");
     ui->lblTotal->setText("$0.00");
 
     cargarProductos();
@@ -117,24 +127,29 @@ void Ventas::guardarVenta(const Venta &venta)
                << QString::number(d.getSubtotal(), 'f', 2) << "\n";
     }
 
-    salida << "TOTAL: "
-           << QString::number(venta.calcularTotal(), 'f', 2)
-           << "\n\n";
+    salida << "--------------------------------------\n";
+    salida << "SUBTOTAL: $" << QString::number(venta.calcularSubtotal(), 'f', 2) << "\n";
+    salida << "IVA (15%): $" << QString::number(venta.calcularIVA(), 'f', 2) << "\n";
+    salida << "TOTAL: $"<< QString::number(venta.calcularTotal(), 'f', 2) << "\n\n";
 
     archivo.close();
 }
 
 void Ventas::actualizarTotal()
 {
-    double total = 0;
+    double subtotal = 0;
 
     for (int i = 0; i < ui->tableWidget->rowCount(); i++)
     {
-        total += ui->tableWidget->item(i,4)->text().toDouble();
+        subtotal += ui->tableWidget->item(i,4)->text().toDouble();
     }
 
-    ui->lblTotal->setText(
-        "$ " + QString::number(total,'f',2));
+    double iva = subtotal * 0.15;
+    double total = subtotal + iva;
+
+    ui->lblSubtotal->setText("$ " + QString::number(subtotal,'f',2));
+    ui->lblIVA->setText("$ " + QString::number(iva,'f',2));
+    ui->lblTotal->setText("$ " + QString::number(total,'f',2));
 }
 
 void Ventas::on_btnAgregarProducto_clicked()
@@ -240,7 +255,15 @@ Producto* Ventas::buscarProducto(const QString &codigo)
 
 void Ventas::on_txtCodigo_textChanged(const QString &codigo)
 {
-    Producto *producto = buscarProducto(codigo.trimmed());
+    QString codigoMayus = codigo.toUpper();
+
+    if (codigo != codigoMayus)
+    {
+        ui->txtCodigo->setText(codigoMayus);
+        return;
+    }
+
+    Producto *producto = buscarProducto(codigoMayus.trimmed());
 
     if (producto == nullptr)
     {
@@ -344,8 +367,8 @@ void Ventas::on_btnRegistrarVenta_clicked()
         detalleventa detalle(
             ui->tableWidget->item(i,0)->text(),
             ui->tableWidget->item(i,1)->text(),
-            ui->tableWidget->item(i,3)->text().toInt(),
-            ui->tableWidget->item(i,2)->text().toDouble()
+            ui->tableWidget->item(i,2)->text().toDouble(),
+            ui->tableWidget->item(i,3)->text().toInt()
             );
 
         venta.getDetalles().append(detalle);

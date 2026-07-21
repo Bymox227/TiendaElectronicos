@@ -112,14 +112,24 @@ const QVector<detalleventa> &Venta::getDetalles() const
     return detalles;
 }
 
-double Venta::calcularTotal() const
+double Venta::calcularSubtotal() const
 {
-    double total = 0;
+    double subtotal = 0;
 
     for (const detalleventa &detalle : detalles)
     {
-        total += detalle.getSubtotal();
+        subtotal += detalle.getSubtotal();
     }
 
-    return total;
+    return subtotal;
+}
+
+double Venta::calcularIVA() const
+{
+    return calcularSubtotal() * 0.15;
+}
+
+double Venta::calcularTotal() const
+{
+    return calcularSubtotal() + calcularIVA();
 }

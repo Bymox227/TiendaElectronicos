@@ -31,6 +31,8 @@ private slots:
     void on_btnEliminar_clicked();
     void on_btnLimpiar_clicked();
 
+    void on_pushButton_clicked();
+
 private:
     Ui::Productos *ui;
 

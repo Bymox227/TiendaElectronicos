@@ -40,6 +40,8 @@ public:
     QVector<detalleventa> &getDetalles();
     const QVector<detalleventa> &getDetalles() const;
 
+    double calcularSubtotal() const;
+    double calcularIVA() const;
     double calcularTotal() const;
 
 private:
@@ -51,7 +53,6 @@ private:
     QString celularCliente;
     QString direccionCliente;
     QString correoCliente;
-
     QVector<detalleventa> detalles;
 };
 
